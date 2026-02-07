@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine Surprise for Ratna ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&display=swap');
+
+        body {
+            margin: 0; padding: 0; display: flex; justify-content: center; align-items: center;
+            min-height: 100vh; background: radial-gradient(circle, #5d001a, #000000);
+            color: white; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden; text-align: center; position: relative;
+        }
+
+        .heart-bg { position: absolute; top: -10%; color: rgba(255, 182, 193, 0.4); font-size: 20px; animation: fall linear forwards; z-index: 0; }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+
+        .particle { position: absolute; pointer-events: none; z-index: 100; font-size: 20px; animation: explode 1s ease-out forwards; }
+        @keyframes explode {
+            0% { transform: translate(0, 0) scale(1); opacity: 1; }
+            100% { transform: translate(var(--x), var(--y)) scale(0) rotate(var(--r)); opacity: 0; }
+        }
+
+        .container {
+            width: 95%; max-width: 420px; padding: 30px; background: rgba(255, 255, 255, 0.08);
+            border-radius: 30px; backdrop-filter: blur(20px); border: 1px solid rgba(255, 77, 148, 0.3);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5); position: relative; z-index: 1;
+        }
+
+        .hidden { display: none !important; }
+
+        .welcome-heart { font-size: 100px; animation: pulse 1.5s infinite ease-in-out; filter: drop-shadow(0 0 25px #ff1493); margin-bottom: 20px; }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+        
+        .open-btn { background: linear-gradient(45deg, #ff1493, #ff69b4); color: white; border: none; padding: 18px 45px; border-radius: 50px; font-weight: bold; cursor: pointer; transition: 0.4s; box-shadow: 0 8px 20px rgba(255, 20, 147, 0.4); text-transform: uppercase; }
+        
+        .bar-bg { width: 100%; height: 12px; background: #1a1a1a; border-radius: 10px; overflow: hidden; border: 1px solid #333; margin-top: 20px; }
+        .bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #ff1493, #ffd700); transition: width 0.1s linear; }
+        .percentage { font-size: 2.5rem; font-weight: bold; margin-top: 10px; color: #ff69b4; }
+
+        .reveal-box { background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); padding: 18px; border-radius: 50px; cursor: pointer; transition: 0.5s; display: flex; justify-content: center; align-items: center; }
+        .message { display: none; font-weight: bold; font-size: 1.1rem; color: white; animation: popIn 0.5s forwards; }
+        @keyframes popIn { 0% { transform: scale(0); } 100% { transform: scale(1); } }
+        .revealed .heart-icon { display: none; }
+        .revealed .message { display: block; }
+
+        .gift-container { position: relative; width: 180px; height: 180px; margin: 20px auto; cursor: pointer; }
+        .gift-box { position: absolute; bottom: 0; width: 100%; height: 130px; background: #e91e63; border-radius: 0 0 15px 15px; z-index: 10; }
+        .gift-box::before { content: ""; position: absolute; left: 50%; width: 35px; height: 100%; background: #ffd700; transform: translateX(-50%); }
+        .gift-lid { position: absolute; top: 25px; left: -5%; width: 110%; height: 35px; background: #ff4081; border-radius: 10px; z-index: 11; transition: 1s; }
+        .gift-container.open .gift-lid { transform: translateY(-120px) rotate(-20deg); opacity: 0; }
+
+        .book-container { width: 320px; height: 480px; margin: 20px auto; perspective: 1500px; }
+        .book { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; }
+        
+        .page {
+            width: 100%; height: 100%; position: absolute; top: 0; left: 0;
+            background: #ffffff; color: #4a001a; border-radius: 5px 20px 20px 5px;
+            box-shadow: inset 10px 0 20px rgba(0,0,0,0.1), 10px 10px 30px rgba(0,0,0,0.3);
+            display: flex; flex-direction: column; align-items: center; 
+            padding: 20px; /* Reduced padding to fit text */
+            backface-visibility: hidden; transform-origin: left; 
+            transition: transform 1.2s cubic-bezier(0.645, 0.045, 0.355, 1);
+            overflow-y: auto; /* Adds scroll if text is too long */
+            box-sizing: border-box;
+            word-wrap: break-word; /* Repaired: words won't cut */
+            overflow-wrap: break-word;
+        }
+
+        #page1 { z-index: 5; }
+        #page2 { z-index: 4; }
+        #page3 { z-index: 3; }
+        #page4 { z-index: 2; }
+        #page5 { z-index: 1; }
+
+        .page.flipped { transform: rotateY(-180deg); }
+        
+        .page img { 
+            width: 100%; height: 180px; /* Slightly reduced height for better text space */
+            object-fit: contain; 
+            border-radius: 10px; margin-bottom: 12px; 
+            border: 2px solid #ffb3d1; background: #fff;
+        }
+
+        .page h3 { font-family: 'Dancing Script', cursive; font-size: 1.6rem; color: #ff1493; margin: 5px 0; text-align: center; width: 100%; }
+        .page p { font-size: 0.9rem; font-style: italic; line-height: 1.4; padding: 0 5px; font-weight: 600; color: #333; text-align: center; margin: 5px 0; }
+
+        #page1 { background: linear-gradient(135deg, #ffffff, #fff0f5); border-left: 8px solid #ff4d94; }
+        .book-title { font-family: 'Dancing Script', cursive; color: #ff1493; font-size: 2.8rem; margin-top: 40px; }
+        
+        #page5 { 
+            background: linear-gradient(135deg, #ff0055, #ff5e62, #ff9966);
+            background-size: 400% 400%; animation: gradientBG 6s ease infinite;
+            color: white; border: 4px solid #ffd700; display: flex; flex-direction: column; justify-content: center;
+        }
+        @keyframes gradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        .final-v-msg { font-size: 1.4rem !important; font-weight: bold; margin-top: 8px; color: #ffd700; animation: glow 1.5s ease-in-out infinite alternate; }
+        @keyframes glow { from { text-shadow: 0 0 10px #fff; } to { text-shadow: 0 0 20px #fff, 0 0 30px #ff4da6; } }
+
+        .credit-text { font-family: 'Dancing Script', cursive; font-size: 1.5rem; color: #ffd700; background: rgba(0,0,0,0.3); padding: 5px 30px; border-radius: 50px; margin-top: 15px; border: 1px solid #ffd700; }
+        .tap-text { font-size: 1rem; color: #ffd700; margin-top: 15px; animation: flash 1.2s infinite; font-weight: bold; }
+        @keyframes flash { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="firstPage">
+            <div class="welcome-heart">💖</div>
+            <h1 style="font-family: 'Dancing Script', cursive; font-size: 3.5rem; margin-bottom: 10px;">Dear Ratna,</h1>
+            <p style="font-size: 1.1rem; color: #ffb3d1;">I've collected our most precious memories here...</p>
+            <p style="font-size: 0.9rem; margin-bottom: 25px;">Now click the button below</p>
+            <button class="open-btn" onclick="startLoading()">Open My Surprise</button>
+        </div>
+
+        <div id="loadingPage" class="hidden">
+            <div class="loading-title" style="font-family: 'Dancing Script', cursive; font-size: 1.8rem;">Bus Aagd na page maate are you ready...</div>
+            <div class="bar-bg"><div id="bar" class="bar-fill"></div></div>
+            <div id="percentText" class="percentage">0%</div>
+            <p style="font-size: 0.9rem; margin-top: 10px; color: #ffb3d1; font-style: italic;">Loading extra love for you...</p>
+        </div>
+
+        <div id="mainPage" class="hidden">
+            <div class="welcome-heart" style="font-size: 70px;">💝</div>
+            <h1>Special for Ratna</h1>
+            <div class="hearts-grid">
+                <div class="reveal-box opt1" onclick="reveal(this)"><span class="heart-icon">❤️</span><span class="message">You are adorable, Ratna!</span></div>
+                <div class="reveal-box opt2" onclick="reveal(this)"><span class="heart-icon">🧡</span><span class="message">The handsomest vibe ever!</span></div>
+                <div class="reveal-box opt3" onclick="reveal(this)"><span class="heart-icon">💛</span><span class="message">You light up my world!</span></div>
+                <div class="reveal-box opt4" onclick="reveal(this)"><span class="heart-icon">💚</span><span class="message">Naturally charming boy!</span></div>
+                <div class="reveal-box opt5" onclick="reveal(this)"><span class="heart-icon">💙</span><span class="message">My absolute favorite person!</span></div>
+            </div>
+            <div id="seeMoreArea" class="hidden">
+                <button class="open-btn" onclick="goFinal()" style="width: 100%;">See My Memories ➔</button>
+            </div>
+        </div>
+
+        <div id="finalPage" class="hidden">
+            <h2 style="color: #ff85b3; font-family: 'Dancing Script', cursive; font-size: 2.2rem;">My Special Gift for You...</h2>
+            <div class="gift-container" id="gBox" onclick="openGift(event)">
+                <div style="position: absolute; top: -15px; left: 50%; transform: translateX(-50%); font-size: 55px; z-index: 12;">🎀</div>
+                <div class="gift-lid"></div>
+                <div class="gift-box"></div>
+            </div>
+            <p id="tText" class="tap-text">Tap the gift to unlock our story!</p>
+            <button id="mBtn" class="memory-btn" style="display:none; background: linear-gradient(45deg, #ff4d94, #c71585); color: white; border: 2px solid #ffd700; padding: 16px 28px; border-radius: 20px; font-weight: bold; cursor: pointer; width: 100%;" onclick="openBook()">✨ Open Interactive Book ✨</button>
+        </div>
+
+        <div id="bookPage" class="hidden">
+            <div class="book-container">
+                <div class="book" id="myBook">
+                    <div class="page" id="page5">
+                        <div style="font-size: 50px; margin-bottom: 5px;">💖</div>
+                        <h2 style="font-family: 'Dancing Script', cursive; color: #ffd700; margin: 0; font-size: 1.8rem;">THANK YOU SO MUCH!!!</h2>
+                        <ul style="text-align: center; list-style: none; padding: 0; margin: 5px 0; font-family: 'Dancing Script', cursive; font-size: 1.1rem; line-height: 1.3;">
+                            <li>Really thank you...</li>
+                            <li>For Everything.</li>
+                            <li>You are Best yarr....</li>
+                            <li>I can't imagine my life without uh.</li>
+                            <li>I want to spend my whole life with [you]</li>
+                            <li class="final-v-msg">I Love YOU FOREVER!!!</li>
+                        </ul>
+                        <p class="credit-text" style="margin-top: 10px;">Your Dear Prachi</p>
+                        <button class="open-btn" style="margin-top: 10px; padding:8px 15px; background: #fff; color: #ff0055; border:none; font-size: 0.8rem;" onclick="location.reload()"></button>
+                    </div>
+
+                    <div class="page" id="page4">
+                        <img src="image3.jpeg" alt="Memory 3">
+                        <h3>Zindagi Ka Safar</h3>
+                        <p>"Log kehte hain mohabbat ek baar hoti hai, par Ratna, jab bhi tumhe dekhti hoon mujhe har baar tumse phir se mohabbat ho jati hai."</p>
+                        <p style="font-size: 0.8rem; color: #ff1493; font-weight: bold; margin-top: 5px;">➔ Flip for the end</p>
+                    </div>
+
+                    <div class="page" id="page3">
+                        <img src="image2.jpeg" alt="Memory 2">
+                        <h3>Dil Se Maafi</h3>
+                        <p style="font-size: 0.8rem; color: #c71585; font-weight: bold; margin-bottom: 3px;">I Love YOU FOREVER!!!<br>I Am Really Sorry...<br>This is only for uhhh...</p>
+                        <p style="font-size: 1rem; color: #333; font-weight: bold; line-height: 1.3; border-top: 2px dashed #ffb3d1; padding-top: 5px;">
+                            कर देना छोटी-मोटी गलतियों को माफ...<br>इतना सा बस एहसान कर दे!<br>तू जो है नाराज़ मेरी साँसें ना चलें...<br>मान जा तू जीना ये आसान कर दे!!!
+                        </p>
+                        <p style="font-size: 0.7rem; color: #888; margin-top: 5px;">➔ Tap to flip</p>
+                    </div>
+
+                    <div class="page" id="page2">
+                        <img src="image1.jpeg" alt="Memory 1">
+                        <h3>Mari Khamosh Mohabbat</h3>
+                        <p style="font-size: 1.1rem; color: #e91e63; font-weight: bold; line-height: 1.5;">
+                            જાણે છે છતાં અણજાણ બને છે...<br>
+                            આવી રીતે શું કામ ને મને હેરાન કરે છે?<br>
+                            મને પુછે છે તને શું ગમે છે?<br>
+                            કેમ કહું, જવાબ પોતે સવાલ પુછે છે!! ♡
+                        </p>
+                        <p style="font-size: 0.7rem; color: #888; margin-top: 5px;">➔ Tap to flip</p>
+                    </div>
+
+                    <div class="page" id="page1">
+                        <div style="font-size: 50px; color: #ff4d94; margin-bottom: 5px;">❦</div>
+                        <h2 class="book-title" style="margin: 15px 0;">A Journey of Love</h2>
+                        <h3 style="color: #4a001a;">For Ratna Shah</h3>
+                        <div style="width: 60%; height: 2px; background: #ffb3d1; margin: 15px 0;"></div>
+                        <p style="font-style: italic; color: #666;">Dedicated to the person who stole my heart and made it home...</p>
+                        <p style="font-size: 1rem; color: #ff1493; font-weight: bold; margin-top: 30px;">Tap to flip ➔</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function createHeart() {
+            const symbols = ['❤️', '✨', '💖', '🌸'];
+            const heart = document.createElement('div');
+            heart.classList.add('heart-bg'); 
+            heart.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+        setInterval(createHeart, 350);
+
+        function startLoading() {
+            document.getElementById('firstPage').classList.add('hidden');
+            document.getElementById('loadingPage').classList.remove('hidden');
+            let progress = 0;
+            let interval = setInterval(() => {
+                progress += 1;
+                document.getElementById('bar').style.width = (progress > 100 ? 100 : progress) + "%";
+                document.getElementById('percentText').innerText = (progress > 100 ? 100 : progress) + "%";
+                if (progress >= 120) { 
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        document.getElementById('loadingPage').classList.add('hidden');
+                        document.getElementById('mainPage').classList.remove('hidden');
+                    }, 500);
+                }
+            }, 25);
+        }
+
+        let revealedCount = 0;
+        function reveal(element) {
+            if (!element.classList.contains('revealed')) {
+                element.classList.add('revealed');
+                revealedCount++;
+                if (revealedCount === 5) document.getElementById('seeMoreArea').classList.remove('hidden');
+            }
+        }
+
+        function goFinal() {
+            document.getElementById('mainPage').classList.add('hidden');
+            document.getElementById('finalPage').classList.remove('hidden');
+        }
+
+        function giftBlast(x, y) {
+            const particles = ['❤️', '✨', '💖', '🌸', '🎊', '⭐'];
+            for (let i = 0; i < 50; i++) {
+                const p = document.createElement('div');
+                p.classList.add('particle');
+                p.innerHTML = particles[Math.floor(Math.random() * particles.length)];
+                p.style.left = x + 'px'; p.style.top = y + 'px';
+                p.style.setProperty('--x', (Math.random() - 0.5) * 450 + 'px');
+                p.style.setProperty('--y', (Math.random() - 0.5) * 450 + 'px');
+                p.style.setProperty('--r', Math.random() * 720 + 'deg');
+                document.body.appendChild(p);
+                setTimeout(() => p.remove(), 1000);
+            }
+        }
+
+        function openGift(event) {
+            const gBox = document.getElementById('gBox');
+            if(!gBox.classList.contains('open')) {
+                gBox.classList.add('open');
+                const rect = gBox.getBoundingClientRect();
+                giftBlast(rect.left + rect.width / 2, rect.top + rect.height / 2);
+                document.getElementById('tText').classList.add('hidden');
+                setTimeout(() => { document.getElementById('mBtn').style.display = 'block'; }, 800);
+            }
+        }
+
+        function openBook() {
+            document.getElementById('finalPage').classList.add('hidden');
+            document.getElementById('bookPage').classList.remove('hidden');
+        }
+
+        let currentPage = 1;
+        document.getElementById('bookPage').addEventListener('click', function() {
+            if (currentPage < 5) {
+                document.getElementById('page' + currentPage).classList.add('flipped');
+                currentPage++;
+            }
+        });
+    </script>
+</body>
+</html>
